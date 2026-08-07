@@ -117,7 +117,7 @@ h1{
 
 <div class="container">
 
-<h1>AWS Two-Tier Web Application</h1>
+<h1>AWS Two-Tier Infrastructure</h1>
 
 <p class="subtitle">
 Provisioned with Terraform using a modular Infrastructure as Code (IaC) design.
