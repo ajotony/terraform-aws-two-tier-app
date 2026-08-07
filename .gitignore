@@ -1,18 +1,17 @@
 # Terraform
 .terraform/
+.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 crash.log
 
-# Terraform variables
+# Sensitive variables
+terraform.tfvars
 *.tfvars
-!terraform.tfvars.example
 
 # Plans
 *.tfplan
 
-# Lock file
-terraform.lock.hcl
-
-# VSCode
-.vscode/
+# Keys
+*.pem
+*.key
