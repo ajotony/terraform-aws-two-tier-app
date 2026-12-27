@@ -26,11 +26,20 @@ The application tier is deployed on an Ubuntu EC2 instance where NGINX is automa
 - Automated NGINX installation using `user_data`
 - Secure two-tier architecture
 - Amazon RDS MySQL deployed in private subnets
-- Multi-AZ network design
+- Subnets across two Availability Zones
 - Remote Terraform state stored in Amazon S3
 - Native Terraform state locking (`use_lockfile`)
 - Repeatable infrastructure deployments
 - Clean separation of infrastructure components
+
+---
+
+## ⚖️ Design Limits
+
+- One EC2 instance and a single-AZ RDS instance, so there is no failover.
+- One NAT gateway. It and RDS are billed while they exist.
+- RDS storage is not encrypted and no final snapshot is taken on destroy.
+- The site is plain HTTP.
 
 ---
 
@@ -150,14 +159,18 @@ cd bootstrap-backend
 
 terraform init
 
-terraform apply
+terraform apply   # asks for bucket_name
 
 cd ..
 ```
 
 ### Deploy the Infrastructure
 
+Set your own bucket name in `backend.tf` (S3 names are global), then create your variables file.
+
 ```bash
+cp terraform.tfvars.example terraform.tfvars   # edit before applying
+
 terraform init
 
 terraform fmt -recursive
@@ -315,34 +328,6 @@ Amazon RDS MySQL deployed within private subnets as the database tier.
 - NGINX
 - Git
 - GitHub
-
----
-
-## 💡 Key Concepts Demonstrated
-
-- Infrastructure as Code (IaC)
-- Modular Terraform Architecture
-- Terraform Modules
-- Remote State Management
-- Amazon S3 Backend
-- Native Terraform State Locking
-- Infrastructure Automation
-- AWS Networking
-- EC2 Provisioning
-- Resource Dependencies
-- Automated EC2 Bootstrapping
-- Secure Two-Tier Architecture
-
----
-
-## 📚 Key Takeaways
-
-- Designed reusable Terraform modules for infrastructure provisioning.
-- Automated AWS infrastructure deployment using Infrastructure as Code.
-- Implemented automated server configuration using EC2 `user_data`.
-- Configured a remote Terraform backend using Amazon S3.
-- Applied secure network segmentation between the application and database tiers.
-- Improved infrastructure maintainability through modular architecture.
 
 ---
 
