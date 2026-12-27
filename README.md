@@ -166,7 +166,7 @@ cd ..
 
 ### Deploy the Infrastructure
 
-Set your own bucket name in `backend.tf` (S3 names are global), then create your variables file.
+Set `bucket` in `backend.tf` to the exact name you entered for `bucket_name` in the bootstrap step, then create your variables file.
 
 ```bash
 cp terraform.tfvars.example terraform.tfvars   # edit before applying
